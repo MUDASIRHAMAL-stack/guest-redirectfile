@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Badge - Guest Mode Redirect</title>
+  <style>
+    body {
+      font-family: "TT Norms Pro", Arial, sans-serif;
+      background-color: #f7f9fb;
+      text-align: center;
+      padding-top: 100px;
+    }
+    .container {
+      background: #fff;
+      border-radius: 16px;
+      padding: 40px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      display: inline-block;
+      max-width: 400px;
+    }
+    button {
+      background-color: #006A5A;
+      color: #fff;
+      border: none;
+      padding: 14px 32px;
+      font-size: 16px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    button:hover {
+      background-color: #00CC88;
+    }
+    .message {
+      font-size: 17px;
+      color: #333;
+      margin-top: 25px;
+      line-height: 1.6;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <button id="myBadgeBtn">My Badge</button>
+    <div id="guestMessage" class="message" style="display: none;">
+      You are accessing the event in guest mode.<br>
+      Please log in to the app to access your digital badge.<br><br>
+      Redirecting you now...
+    </div>
+  </div>
+
+  <script>
+    document.getElementById("myBadgeBtn").addEventListener("click", function() {
+      const guestMessage = document.getElementById("guestMessage");
+      guestMessage.style.display = "block";
+      setTimeout(() => {
+        window.location.href = "swapcard://event/cityscape-global-2025";
+      }, 3000);
+    });
+  </script>
+</body>
+</html>
